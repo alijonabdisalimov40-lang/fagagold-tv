@@ -50,5 +50,33 @@ document.getElementById('serial').style.display=
 document.getElementById('serial').innerText.toLowerCase().includes(q)?'block':'none';
 }
 </script>
+<button onclick="adminPanel()">⚙️ Admin panel</button>
+
+<div id="admin" style="display:none; padding:20px;">
+  <h2>FAGAGOLD TV — Admin</h2>
+  <input id="serialName" placeholder="Serial nomi">
+  <input id="serialDesc" placeholder="Serial tavsifi">
+  <button onclick="addSerial()">Serial qo‘shish</button>
+  <div id="adminResult"></div>
+</div>
+
+<script>
+function adminPanel(){
+  document.getElementById('admin').style.display='block';
+}
+
+function addSerial(){
+  let name=document.getElementById('serialName').value;
+  let desc=document.getElementById('serialDesc').value;
+
+  if(!name){
+    alert('Serial nomini kiriting!');
+    return;
+  }
+
+  document.getElementById('adminResult').innerHTML =
+    '<p>' + name + ' — ' + desc + '</p>';
+}
+</script>
 </body>
 </html>
