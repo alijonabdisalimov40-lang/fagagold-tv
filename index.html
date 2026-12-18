@@ -44,7 +44,44 @@ document.getElementById("series").innerHTML=items.map((s,i)=>`
 function search(v){render(data.filter(s=>s.name.toLowerCase().includes(v.toLowerCase())))}
 function showHome(){location.reload()}
 function showProfile(){document.getElementById("content").innerHTML="<h2>👤 Profil</h2><p>FAGAGOLD TV foydalanuvchisi</p>"}
-function showAdmin(){document.getElementById("content").innerHTML="<h2>👑 Admin panel</h2><p>Admin imkoniyatlari keyingi bosqichda ulanadi.</p>"}
+async function showAdmin(){
+  const key = prompt("Admin kalitini kiriting:");
+  if(!key) return;
+
+  document.getElementById("content").innerHTML =
+    "<h2>👑 Admin panel</h2>" +
+    "<input id='sname' placeholder='Serial nomi'>" +
+    "<input id='sdesc' placeholder='Serial tavsifi'>" +
+    "<button onclick='addSeries()'>Serial qo‘shish</button>";
+
+  window.adminKey = key;
+}
+
+async function addSeries(){
+  const name = document.getElementById("sname").value;
+  const desc = document.getElementById("sdesc").value;
+
+  const res = await fetch(
+    "https://alijonuzb.pythonanywhere.com/series",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Key": window.adminKey
+      },
+      body: JSON.stringify({name, desc})
+    }
+  );
+
+  const result = await res.json();
+
+  if(result.success){
+    alert("Serial qo‘shildi!");
+    location.reload();
+  } else {
+    alert(result.error || "Xatolik!");
+  }
+}
 render(data);
 </script>
 </body>
