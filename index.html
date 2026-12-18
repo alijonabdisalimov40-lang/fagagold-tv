@@ -56,33 +56,32 @@ async function showAdmin(){
 
   window.adminKey = key;
 }
-
 async function addSeries(){
-  const name = document.getElementById("sname").value;
-  const desc = document.getElementById("sdesc").value;
+  try {
+    const name = document.getElementById("sname").value;
+    const desc = document.getElementById("sdesc").value;
 
-  const res = await fetch(
-    "https://alijonuzb.pythonanywhere.com/series",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Admin-Key": window.adminKey
-      },
-      body: JSON.stringify({name, desc})
+    const res = await fetch(
+      "https://alijonuzb.pythonanywhere.com/series",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Key": window.adminKey
+        },
+        body: JSON.stringify({name, desc})
+      }
+    );
+
+    const result = await res.json();
+
+    if(result.success){
+      alert("Serial qo‘shildi!");
+      location.reload();
+    } else {
+      alert(result.error || "Xatolik!");
     }
-  );
-
-  const result = await res.json();
-
-  if(result.success){
-    alert("Serial qo‘shildi!");
-    location.reload();
-  } else {
-    alert(result.error || "Xatolik!");
+  } catch(error) {
+    alert("Xato: " + error.message);
   }
 }
-render(data);
-</script>
-</body>
-</html>
